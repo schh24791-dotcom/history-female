@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>你的性格最匹配历史上的哪位女性</title>
+<style>
+:root{--paper:#f5eedd;--ink:#2b2522;--soft:#76695c;--red:#a5302a;--gold:#b08a3e;--jade:#47685b;--line:#dccca6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;color:var(--ink);line-height:1.8;
+background:radial-gradient(circle at 12% 8%,#fffaf0 0,transparent 42%),radial-gradient(circle at 92% 92%,#e6d8b8 0,transparent 46%),var(--paper);min-height:100vh}
+.wrap{max-width:620px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px max(30px,env(safe-area-inset-bottom));min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.screen{display:none}
+.screen.active{display:block;animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.panel{position:relative;background:rgba(255,252,243,.86);border:1px solid var(--line);border-radius:4px;padding:30px 22px;box-shadow:0 10px 32px rgba(90,60,20,.13)}
+.panel::before{content:"";position:absolute;inset:6px;border:1px solid rgba(176,138,62,.5);pointer-events:none}
+.seal.sq{display:grid;grid-template-columns:1fr 1fr;place-items:center;width:46px;height:46px;padding:4px;font-size:18px;line-height:1;letter-spacing:0;transform:rotate(-3deg);border-radius:2px}
+.seal{display:inline-block;background:var(--red);color:#fbeedd;font-size:15px;letter-spacing:2px;padding:4px 9px;border-radius:3px;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.kicker{color:var(--soft);font-size:13px;letter-spacing:4px}
+.home{text-align:center;padding:42px 22px 34px}
+.home h1{font-size:clamp(28px,8vw,40px);line-height:1.45;letter-spacing:4px;margin:18px 0 6px;font-weight:900}
+.home h1 span{color:var(--red)}
+.divider{color:var(--gold);margin:12px 0;letter-spacing:10px}
+.intro{color:var(--soft);font-size:15px;max-width:26em;margin:0 auto 30px}
+.btn{font:inherit;cursor:pointer;border:none;background:var(--red);color:#fdf1e0;font-size:17px;letter-spacing:6px;padding:11px 38px;border-radius:3px;box-shadow:0 4px 0 #7c211c;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7c211c}
+.btn.ghost{background:transparent;color:var(--red);border:1px solid var(--red);box-shadow:none;letter-spacing:3px;font-size:15px;padding:9px 24px}
+.note{color:var(--soft);font-size:12px;margin-top:22px}
+.prog{height:6px;background:#e7dbbb;border-radius:4px;overflow:hidden;margin-bottom:8px}
+.prog div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));transition:width .45s ease}
+.meta{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin-bottom:14px}
+.back{background:none;border:none;font:inherit;color:var(--soft);cursor:pointer;font-size:13px}
+.back:disabled{opacity:.3;cursor:default}
+.qcard{transition:opacity .25s,transform .25s}
+.qcard.out{opacity:0;transform:translateX(-24px)}
+.qcard.in{animation:slide .4s ease both}
+@keyframes slide{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.qt{font-size:19px;font-weight:700;line-height:1.6;margin-bottom:18px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--ink);background:#fffdf6;border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.opt i{font-style:normal;flex:none;width:24px;height:24px;line-height:22px;text-align:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-size:13px}
+.opt:hover{border-color:var(--gold);background:#fbf3de}
+.opt.sel{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.015)}
+.opt.sel i{background:#fff;color:var(--red);border-color:#fff}
+.opt:disabled{cursor:default}
+.r-top{display:flex;justify-content:space-between;gap:14px;align-items:stretch}
+.r-l{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.r-top h2{font-size:clamp(36px,11vw,52px);letter-spacing:6px;line-height:1.25;margin:4px 0;font-weight:900}
+.era{color:var(--jade);font-size:14px;letter-spacing:2px}
+.pct{margin-top:8px;font-size:14px;color:var(--soft)}
+.pct b{color:var(--red);font-size:26px;font-weight:900}
+.vp{align-self:center;writing-mode:vertical-rl;font-size:clamp(17px,4.8vw,21px);letter-spacing:.22em;line-height:1.7;color:var(--red);border-left:1px solid var(--line);padding-left:12px;white-space:nowrap}
+.vp span{display:block}
+.src{text-align:right;color:var(--soft);font-size:12px;margin:8px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:var(--jade);color:#f5efe0;font-size:13px;padding:0 10px;border-radius:3px;letter-spacing:1px}
+.sec{margin-top:16px}
+.sec h3{font-size:15px;color:var(--red);letter-spacing:3px;margin-bottom:2px}
+.sec h3::before{content:"◆ ";color:var(--gold);font-size:11px}
+.sec p{font-size:14.5px;text-align:justify}
+.bars{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.bar{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft);margin-bottom:5px}
+.bar em{font-style:normal;width:2.6em;flex:none}
+.bar div{flex:1;height:7px;background:#eadfc2;border-radius:4px;overflow:hidden}
+.bar div b{display:block;height:100%;width:0;background:var(--gold);transition:width .9s ease}
+.also{margin-top:12px;font-size:13px;color:var(--soft);text-align:center}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:var(--soft)}
+.actions{text-align:center;margin-top:18px}
+.actions p{font-size:12px;color:var(--soft);margin-top:10px}
+@media(max-width:380px){.panel{padding:24px 16px}.qt{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home" class="screen active">
+  <div class="panel home">
+    <span class="seal">巾帼</span>
+    <p class="kicker" style="margin-top:14px">千 古 风 流 · 趣 味 人 格 测 试</p>
+    <h1>你的性格最匹配<br>历史上的<span>哪位女性</span></h1>
+    <div class="divider">❖ ❖ ❖</div>
+    <p class="intro">10 道生活小题，凭第一直觉作答。穿越千年风月，看看哪一位巾帼，与你的灵魂同频。</p>
+    <button class="btn" id="start">开始测试</button>
+    <p class="note">趣味测试，仅供娱乐，不是考试，也不是专业心理诊断。</p>
+  </div>
+</section>
+
+<section id="quiz" class="screen">
+  <div class="prog"><div id="bar"></div></div>
+  <div class="meta"><span id="qno"></span><button class="back" id="back">← 上一题</button></div>
+  <div class="panel qcard" id="qcard">
+    <h2 class="qt" id="qt"></h2>
+    <div id="opts"></div>
+  </div>
+</section>
+
+<section id="result" class="screen">
+  <div class="panel" id="card"></div>
+  <div class="actions">
+    <button class="btn ghost" id="again">重新测试</button>
+    <p>截取上方卡片，即可分享到小红书 / 朋友圈</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* 六个性格维度：a 果敢 b 谋略 c 才情 d 深情 e 包容 f 机敏 */
+const K = "abcdef";
+const DIM = ["果敢", "谋略", "才情", "深情", "包容", "机敏"];
+
+/* 题目：选项格式 [文案, "维度字母+分值..."] */
+const Q = [
+  {q:"难得空出一个完整的周末，你最想怎么过？", o:[
+    ["说走就走，去爬山、骑行或随便探个新地方","a2d1"],
+    ["把想做的事列个清单，排好优先级一件件完成","b2f1"],
+    ["窝在家里看书、写点东西、听一整天音乐","c2d1"],
+    ["约上朋友聚一聚，让大家都玩得开心","e2d1"]]},
+  {q:"工作或学习里遇到一道大难题，你通常会？", o:[
+    ["先动手干起来，边做边调整","a2f1"],
+    ["拆解目标，找出最关键的突破口","b2f1"],
+    ["换个思路，琢磨一个巧妙的办法","f2c1"],
+    ["拉上身边的人一起商量，集思广益","e2b1"]]},
+  {q:"朋友在群里吵起来了，气氛有点僵，你会？", o:[
+    ["站出来直接说谁对谁错","a2b1"],
+    ["先观察局势，再私下找关键人化解","f2b1"],
+    ["发一段温和的话，把气氛缓下来","e2c1"],
+    ["嘴上不说，心里替他们难受又操心","d2e1"]]},
+  {q:"心情很低落的时候，你更可能？", o:[
+    ["出门运动、走一走，把情绪甩出去","a2f1"],
+    ["写下来、听歌、读诗，让情绪有个出口","c2d1"],
+    ["冷静分析原因，然后想办法解决","b2f1"],
+    ["找最亲近的人倾诉一场","d2e1"]]},
+  {q:"你理想中的生活状态更接近哪一种？", o:[
+    ["站在舞台中央，做成一番大事业","b2a1"],
+    ["有诗有酒有远方，自在潇洒","c2d1"],
+    ["身边的人都安稳幸福，岁月静好","e2d1"],
+    ["每天都有新鲜事，不断挑战未知","a2f1"]]},
+  {q:"在一个社交场合里，你通常是哪种人？", o:[
+    ["自然成为焦点，能带动全场气氛","b2a1"],
+    ["擅长倾听，让每个人都被照顾到","e2d1"],
+    ["话不多，但一开口常有金句","f2c1"],
+    ["只和聊得来的两三个人深聊","d2c1"]]},
+  {q:"面对人生中的重大选择，你更依赖？", o:[
+    ["直觉和勇气，认准了就赌一把","a2d1"],
+    ["权衡利弊，选长远收益最大的","b2f1"],
+    ["内心的声音，选自己真正热爱的","d2c1"],
+    ["考虑对身边人的影响，选最稳妥和谐的","e2f1"]]},
+  {q:"逛书店或刷内容时，你最容易被什么吸引？", o:[
+    ["历史军事、战役谋略","a2b1"],
+    ["诗词文学、艺术展览","c2d1"],
+    ["人文地理、异域文化与旅行","e2c1"],
+    ["悬疑推理、烧脑解谜","f2b1"]]},
+  {q:"被人误解或质疑时，你的第一反应是？", o:[
+    ["用行动和结果来证明自己","a2b1"],
+    ["不卑不亢讲清楚，必要时也会反击","f2a1"],
+    ["一笑置之，时间会给出答案","e2f1"],
+    ["有些委屈，但会把情绪写进文字或日记里","c2d1"]]},
+  {q:"如果能穿越回古代，你最想拥有哪种人生？", o:[
+    ["披甲上阵，保家卫国","a2e1"],
+    ["入朝为官，一展抱负","b2f1"],
+    ["做个才女，诗酒书画度日","c2d1"],
+    ["远行四方，沟通不同的世界","e2c1"]]}
+];
+
+/* 十一位女性：v 为六维理想画像 [果敢,谋略,才情,深情,包容,机敏] */
+const W = [
+ {n:"花木兰", era:"南北朝 · 传奇女将", v:[3,0,0,1,2,1],
+  p:"万里赴戎机，关山度若飞。", src:"《木兰辞》",
+  tags:["勇敢担当","重情重义","低调靠谱"],
+  d:"行动派，外柔内刚。遇事不嚷嚷，默默扛起责任，是朋友心中“关键时刻靠得住”的人。",
+  w:"你的答案里果敢与包容并存：敢为在乎的人冲在前面，又不爱邀功，像极了替父从军、功成不受赏的木兰。",
+  h:"极强的抗压力与执行力。越是混乱的局面，你越能保持清醒，把事情做成。"},
+ {n:"武则天", era:"唐 · 一代女皇", v:[2,3,1,0,0,1],
+  p:"花须连夜发，莫待晓风吹。", src:"武则天《腊日宣诏幸上苑》",
+  tags:["野心远见","魄力十足","敢破常规"],
+  d:"目标感极强，不满足于“别人给的位置”，敢于打破规则，为自己开辟一条路。",
+  w:"你偏爱掌控全局、长线布局，同时勇于冒险，与一路登顶权力之巅的武则天气质相近。",
+  h:"逆势破局与识人用人。你看得到别人看不到的机会，也敢第一个下场。"},
+ {n:"蔡文姬", era:"东汉 · 才女", v:[1,0,2,3,1,0],
+  p:"天不仁兮降乱离，地不仁兮使我逢此时。", src:"《胡笳十八拍》",
+  tags:["才华横溢","坚韧深情","历劫不折"],
+  d:"感受力极细腻，擅长把经历酿成文字与旋律。受过风雨，仍保持温柔与力量。",
+  w:"你习惯把情绪与思考交给创作和表达，重情、有才，又有穿越低谷的韧性，恰如写下《悲愤诗》的蔡文姬。",
+  h:"把痛苦转化为作品的能力。你的故事和表达，往往最能打动人。"},
+ {n:"李清照", era:"宋 · 婉约词宗", v:[0,1,3,1,0,2],
+  p:"生当作人杰，死亦为鬼雄。", src:"李清照《夏日绝句》",
+  tags:["才情出众","心气极高","审美在线"],
+  d:"浪漫又清醒，有自己的审美与骄傲，不随波逐流，喜欢把日子过成诗。",
+  w:"你偏爱诗意与独处，又有锋利的洞察和不服输的心气，像写下“生当作人杰”的李清照。",
+  h:"敏锐的审美与表达力。你能把平凡小事写得动人，也能一眼看穿虚的东西。"},
+ {n:"梁红玉", era:"南宋 · 巾帼名将", v:[2,2,0,2,1,0],
+  p:"但使龙城飞将在，不教胡马度阴山。", src:"王昌龄《出塞》",
+  tags:["胆识过人","并肩作战","临危不乱"],
+  d:"既有胆量，又有章法，最适合在关键时刻与信任的人并肩作战。",
+  w:"你勇敢与谋略兼备，又很看重同伴情谊，恰似亲临战场擂鼓助阵的梁红玉。",
+  h:"临场指挥与鼓舞士气。有你在，团队的底气就在。"},
+ {n:"上官婉儿", era:"唐 · 一代才女", v:[0,2,2,0,1,3],
+  p:"叶下洞庭初，思君万里余。", src:"上官婉儿《彩书怨》",
+  tags:["聪慧通透","八面玲珑","笔下有锋"],
+  d:"反应快、情商高，擅长在复杂环境里把话说漂亮、把事办妥当。",
+  w:"你机敏、善观察，又有文字与审美天赋，在复杂局面中游刃有余，像唐代“内舍人”上官婉儿。",
+  h:"洞察人心与精准表达。往往一句话，就能化解僵局、推动事情。"},
+ {n:"卓文君", era:"西汉 · 才女", v:[2,0,2,3,0,1],
+  p:"愿得一心人，白头不相离。", src:"卓文君《白头吟》",
+  tags:["敢爱敢恨","率真浪漫","不惧世俗"],
+  d:"感情热烈、勇于表达，认定了就不回头，也不怕世俗的眼光。",
+  w:"你凭心做选择，真诚而有勇气，既浪漫又有主见，正像夜奔相如、当垆卖酒的卓文君。",
+  h:"对自己诚实的强大勇气，以及拿得起、放得下的决断力。"},
+ {n:"文成公主", era:"唐 · 和亲使者", v:[0,2,1,0,3,3],
+  p:"海内存知己，天涯若比邻。", src:"王勃《送杜少府之任蜀州》",
+  tags:["温润智慧","善于沟通","格局宏大"],
+  d:"温和而有远见，擅长搭桥，把不同的人和不同的世界连接起来。",
+  w:"你重和谐、擅沟通，又有长远眼光和学习力，与远嫁吐蕃、传播文明的文成公主气质接近。",
+  h:"跨界融合与长期主义。你总能在陌生环境里站稳脚跟，并带来改变。"},
+ {n:"王昭君", era:"西汉 · 和亲使者", v:[2,0,1,1,3,0],
+  p:"一去紫台连朔漠，独留青冢向黄昏。", src:"杜甫《咏怀古迹》",
+  tags:["从容大气","淡泊坚定","顾全大局"],
+  d:"外表安静，内心笃定。不爱争，却会在重要时刻做出让人敬佩的决定。",
+  w:"你包容、稳重，关键时刻又有主见和担当，像主动请缨出塞、换来数十年安宁的王昭君。",
+  h:"化解冲突、稳定人心。有你在，周围的氛围会自然安定下来。"},
+ {n:"平阳昭公主", era:"隋唐 · 娘子军统帅", v:[3,2,0,0,1,1],
+  p:"男儿何不带吴钩，收取关山五十州。", src:"李贺《南园十三首》",
+  tags:["统领全局","豪气干云","行动力爆表"],
+  d:"天生领导气场，敢想敢做，喜欢把“一群人”变成“一支队伍”。",
+  w:"你行动果敢、目标明确，又懂得组织与带领他人，与亲自创建“娘子军”、助唐开国的平阳昭公主相契合。",
+  h:"组织号召力。你一出手，身边的人就愿意跟着你干。"},
+ {n:"吕雉", era:"西汉 · 皇后太后", v:[0,3,0,1,2,2],
+  p:"大风起兮云飞扬，威加海内兮归故乡。", src:"刘邦《大风歌》",
+  tags:["沉稳隐忍","谋定后动","意志强韧"],
+  d:"不显山露水，却心中有数。能忍、能等，也能在关键处果断出手。",
+  w:"你偏好权衡利弊、长线布局，情绪不外露，像辅佐汉高祖、稳住汉室根基的吕雉。",
+  h:"战略耐心与风险判断。别人慌的时候你在算，别人急的时候你在等。"}
+];
+
+/* ---------- 评分 ---------- */
+function score(ans){
+  const u = [0,0,0,0,0,0];
+  ans.forEach((oi, qi) => {
+    Q[qi].o[oi][1].replace(/([a-f])(\d)/g, (m, k, n) => { u[K.indexOf(k)] += +n; });
+  });
+  return u;
+}
+function match(u){
+  const nu = Math.hypot(...u) || 1;
+  return W.map((w, i) => {
+    const nw = Math.hypot(...w.v);
+    const c = w.v.reduce((s, x, j) => s + x * u[j], 0) / (nu * nw);
+    return {i, c};
+  }).sort((a, b) => b.c - a.c || a.i - b.i);
+}
+
+/* ---------- 界面 ---------- */
+const $ = id => document.getElementById(id);
+let cur = 0, ans = [], lock = false;
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(e => e.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+function render(){
+  const q = Q[cur];
+  $("qno").textContent = "第 " + (cur + 1) + " / " + Q.length + " 题";
+  $("bar").style.width = (cur / Q.length * 100) + "%";
+  $("qt").textContent = q.q;
+  $("back").disabled = cur === 0;
+  const box = $("opts");
+  box.innerHTML = "";
+  q.o.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = "<i>" + "ABCD"[i] + "</i><span>" + o[0] + "</span>";
+    b.onclick = () => pick(i, b);
+    box.appendChild(b);
+  });
+  $("qcard").className = "panel qcard in";
+}
+function pick(i, btn){
+  if (lock) return;
+  lock = true;
+  btn.classList.add("sel");
+  document.querySelectorAll(".opt").forEach(b => b.disabled = true);
+  ans[cur] = i;
+  $("bar").style.width = ((cur + 1) / Q.length * 100) + "%";
+  setTimeout(() => {
+    $("qcard").classList.add("out");
+    setTimeout(() => {
+      cur++;
+      lock = false;
+      if (cur >= Q.length) showResult(); else render();
+    }, 260);
+  }, 320);
+}
+function showResult(){
+  const u = score(ans), r = match(u), w = W[r[0].i], second = W[r[1].i];
+  const pct = Math.min(98, Math.round(70 + r[0].c * 28));
+  const parts = w.p.split("，");
+  const mx = Math.max(...u, 1);
+  $("card").innerHTML =
+    '<div class="r-top"><div class="r-l"><div><p class="kicker">你的性格最匹配</p><h2>' + w.n + '</h2><p class="era">' + w.era +
+    '</p><p class="pct">灵魂相似度 <b>' + pct + '%</b></p></div><div class="tags">' + w.tags.map(t => "<span>" + t + "</span>").join("") + '</div></div><div class="vp"><span>' + parts[0] + '，</span><span>' + parts[1] + '</span></div></div>' +
+    '<p class="src">—— ' + w.src + '</p>' +
+    '<div class="sec"><h3>性格特点</h3><p>' + w.d + '</p></div>' +
+    '<div class="sec"><h3>匹配理由</h3><p>' + w.w + '</p></div>' +
+    '<div class="sec"><h3>隐藏优势</h3><p>' + w.h + '</p></div>' +
+    '<div class="bars">' + DIM.map((n, j) => '<div class="bar"><em>' + n + '</em><div><b data-w="' + Math.max(8, Math.round(u[j] / mx * 100)) + '"></b></div></div>').join("") + '</div>' +
+    '<p class="also">你身上也有几分 ' + second.n + ' 的影子</p>' +
+    '<div class="foot"><span>趣味测试 · 仅供娱乐 · 非心理诊断</span><span class="seal sq"><b>巾</b><b>帼</b><b>风</b><b>华</b></span></div>';
+  show("result");
+  requestAnimationFrame(() => setTimeout(() => {
+    document.querySelectorAll(".bar b").forEach(b => b.style.width = b.dataset.w + "%");
+  }, 120));
+}
+$("start").onclick = () => { cur = 0; ans = []; lock = false; show("quiz"); render(); };
+$("back").onclick = () => { if (lock || cur === 0) return; cur--; ans.length = cur; render(); };
+$("again").onclick = () => { cur = 0; ans = []; lock = false; show("home"); };
+</script>
+</body>
+</html>
